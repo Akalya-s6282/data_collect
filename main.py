@@ -30,8 +30,8 @@ def capture_frames():
         ret, frame = cap.read()
 
         if not ret:
-            continue
-
+            print("Camera read failed")
+            break
         timestamp_ns = time.time_ns()
         frame_count += 1
         if frame_count % 100 == 0:
@@ -41,10 +41,11 @@ def capture_frames():
         cv2.imshow("Camera", frame)
 
         key = cv2.waitKey(1) & 0xFF
-        if time.time() - start_time >= 60:
-            elapsed = time.time() - start_time
-            print("1 minute completed")
-            break
+        #To limit the capture to 1 minute, uncomment the following lines
+        # if time.time() - start_time >= 60:
+        #     elapsed = time.time() - start_time
+        #     print("1 minute completed")
+        #     break
         # Press Q to stop
         if key == ord("q"):
             elapsed = time.time() - start_time
